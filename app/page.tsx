@@ -96,8 +96,9 @@ export default function App() {
     if (!aiResponse) return;
     setIsGeneratingDeck(true);
     try {
-      const apiKey = "AIzaSyBaDW1XPf5X6zwuSt2dtFJqOVPZZpRpELo";
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`;
+      const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+      const model = process.env.NEXT_PUBLIC_GEMINI_MODEL;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
       const prompt = `Act as a pitch deck expert. Based on the business "${aiResponse.title}", suggest 5 detailed slide titles and a 1-sentence "Hook" for each. Respond ONLY with a valid JSON object. Format: {"slides": [{"title": "Slide Title", "hook": "Impactful hook sentence"}]}`;
       const res = await fetch(endpoint, {
         method: 'POST',
